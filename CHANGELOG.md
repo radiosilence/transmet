@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Sign-on's token exchange uses rustls' aws-lc-rs provider instead of *ring*,
+  which rustls has deprecated for lacking post-quantum algorithms. The exchange
+  now prefers a hybrid post-quantum key exchange where the identity provider
+  supports one.
+- The HMAC and SHA-2 crates move to a new major series. The session cookie is
+  computed the same way, so the upgrade signs nobody out.
+
 ## 0.4.1
 
 - Turning pages quickly no longer breaks the reader. Progress and the address
